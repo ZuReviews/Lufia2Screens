@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Lufia II Dual</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"dlig" 0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#0d0b1a;color:#ece8f7;font:15px/1.4 "Num","Pixelify Sans",system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+header{display:flex;gap:4px;padding:5px;background:#17132b;border-bottom:2px solid #4b3f86;flex:none}
+header button{padding:7px 6px}
+button{font:600 13px "Num","Pixelify Sans",system-ui,sans-serif;color:#ece8f7;background:#2a2350;border:1px solid #55479a;border-radius:6px;padding:7px 9px;min-height:34px}
+button.on{background:#e6b84a;border-color:#e6b84a;color:#1b1430}
+header .sp{flex:1}
+#where{display:flex;justify-content:space-between;gap:8px;padding:4px 10px;flex:none;font-weight:700;color:#e6b84a}
+#where span:last-child{color:#a79fd0;font-weight:400;white-space:nowrap}
+main{flex:1;min-height:0;position:relative}
+.page{position:absolute;inset:0;overflow:auto;padding:8px;display:none}
+.page.on{display:block}
+#p-map{padding:0;overflow:hidden}
+#p-map.on{display:flex;flex-direction:column}
+#mapbox{flex:1;min-height:0;position:relative}
+#map{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+#mapnote{position:absolute;left:8px;right:8px;top:6px;text-align:center;font-size:12px;color:#ffdf8a;text-shadow:0 1px 3px #000,0 0 3px #000;pointer-events:none}
+#maptools{display:flex;gap:3px;padding:4px;flex:none}#maptools button{flex:1 1 auto;padding:6px 2px;font-size:12px;min-width:0}
+#big{font-size:30px;font-weight:800;text-align:center;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse}td{padding:3px 6px;border-bottom:1px solid #2a2350}td:last-child{text-align:right;font-family:monospace}
+.card{background:#17132b;border:1px solid #352b66;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.card .top{display:flex;gap:10px;align-items:baseline}.card .top b{font-size:17px;color:#e6b84a}.card .top span:last-child{margin-left:auto;color:#a79fd0}
+.bar{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px}.bar em{font-style:normal;width:22px;color:#a79fd0}
+.bar i{flex:1;height:8px;background:#2a2350;border-radius:4px;overflow:hidden}.bar i b{display:block;height:100%;background:#58c46c}
+.bar.mp i b{background:#4f8fe8}.bar.low i b{background:#e0584f}.bar u{text-decoration:none;min-width:74px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 10px;font-size:13px;margin-top:6px}.grid div{display:flex;justify-content:space-between}.grid em{font-style:normal;color:#a79fd0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px;margin-top:6px}.dim{color:#a79fd0;font-size:13px}
+ul{margin:4px 0;padding-left:18px}li{margin-bottom:4px}
+button.wide{display:block;width:100%;text-align:left;margin-bottom:6px;font-size:14px}button.wide small{display:block;font-weight:400;opacity:.8}
+#mapinfo{flex:none;padding:3px 10px;font-size:13px;min-height:22px;color:#ece8f7;background:#17132b}
+#toast{position:fixed;left:8px;right:8px;bottom:8px;display:none;gap:10px;align-items:center;background:#241d47;border:2px solid #e6b84a;border-radius:8px;padding:8px;z-index:6}
+#toast.show{display:flex}#toast img,.ra img{width:44px;height:44px;flex:none}
+.ra{display:flex;gap:8px;align-items:center;margin-bottom:6px}.ra.lk{opacity:.55}.ra div{flex:1;font-size:13px}.ra b{font-size:14px;display:block}
+.logo{width:150px;max-width:50%;height:auto;filter:drop-shadow(0 0 4px rgba(255,255,255,.35))}
+pre{font:12px/1.35 monospace;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+input{font:14px monospace;width:7em;background:#17132b;color:#fff;border:1px solid #55479a;border-radius:6px;padding:7px}
+h3{font-size:13px;letter-spacing:.08em;color:#a79fd0;margin:14px 0 6px;text-transform:uppercase}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+#cover h1{margin:0}#cover{position:fixed;inset:0;background:#0d0b1a;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;z-index:5}
+#cover h1{margin:0;font-size:28px;color:#e6b84a}#cover button{min-width:190px;font-size:16px;padding:12px}
+#states{position:fixed;inset:0;background:#0d0b1a;display:none;overflow:auto;padding:10px;z-index:4}
+.slot{display:flex;gap:6px;align-items:center;margin-bottom:6px}.slot span{flex:1;min-width:0;font-size:13px}
+.slot img,.slot .nopic{width:80px;height:70px;flex:none;border:1px solid #352b66;border-radius:4px;background:#000;image-rendering:pixelated}
+.gary{color:#a79fd0;font-size:12px;text-align:center;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font-size:13px}.chips em{font-style:normal;color:#a79fd0}
+.chips b{background:#7a2f3a;border:1px solid #e0766f;border-radius:10px;padding:1px 8px;font-weight:600}
+#p-battle .card{padding:5px 9px;margin-bottom:6px}.vitals{display:flex;gap:14px}.vitals .bar{flex:1;gap:5px;margin-top:2px}.vitals .bar em{width:auto}.vitals .bar u{min-width:0;white-space:nowrap}
+#p-battle .chips{margin-top:3px}.card.down{opacity:.45}.card.down .top b{text-decoration:line-through}
+#itemlist{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}#itemlist button{text-align:left;font-size:12px}
+html.f-game body,html.f-game button,html.f-game input{font-family:"Game",monospace !important;font-weight:400 !important}
+html.f-game body{font-size:13px}html.f-game button{font-size:11px}
+html.f-game .dim,html.f-game .gary,html.f-game #mapinfo,html.f-game .two,html.f-game .grid,html.f-game .bar,html.f-game .chips,html.f-game .slot span,html.f-game #itemlist button,html.f-game button.wide{font-size:11px}
+html.f-game .card .top b{font-size:14px}html.f-game #cover h1{font-size:20px}
+</style></head><body>
+<header>
+  <button data-p="map" class="on">MAP</button><button data-p="party">PARTY</button><button data-p="guide">GUIDE</button><button data-p="battle">BATTLE</button>
+  <span class="sp"></span>
+  <button id="ff">FF</button><button id="stbtn">STATES</button><button data-p="gear">&#9881;</button>
+</header>
+<div id="where"><span id="locname">&nbsp;</span><span id="pos"></span></div>
+<main>
+  <section class="page on" id="p-map">
+    <div id="mapbox"><canvas id="map"></canvas><div id="mapnote"></div></div>
+    <div id="mapinfo"></div>
+    <div id="maptools">
+      <button data-view="room" class="on">ROOM</button><button data-view="floor">FLOOR</button><button data-view="near">FOLLOW</button>
+      <button id="marksbtn">MARKS</button><button id="fogbtn">FOG</button><button id="trailbtn">TRAIL</button><button id="trailclear">CLEAR</button>
+    </div>
+  </section>
+  <section class="page" id="p-party"><div id="party"></div></section>
+  <section class="page" id="p-guide"><div id="guide"></div></section>
+  <section class="page" id="p-battle"><div id="battle"></div></section>
+  <section class="page" id="p-gear">
+    <div id="g-main">
+      <button class="wide" data-g="ra">ACHIEVEMENTS<small id="ra-line">RetroAchievements</small></button>
+      <button class="wide" data-g="cheats">CHEATS<small id="cheat-line">All off</small></button>
+      <h3>Screen filter</h3><div class="row" id="filters"><button>OFF</button><button>LCD3x</button><button>LCD GRID</button><button>CRT</button></div>
+      <h3>Fast-forward speed</h3><div class="row" id="speeds"><button>2x</button><button>3x</button><button>4x</button><button>6x</button></div>
+      <div class="row"><button id="ffmusic">MUSIC AT NORMAL SPEED</button></div>
+      <div class="dim">Click the left stick (L3) for fast-forward.</div>
+      <h3>Battles</h3><div class="row"><button id="autobattle">BATTLE TAB IN FIGHTS, THEN MAP</button></div>
+      <h3>Font</h3><div class="row" id="fonts"><button>PIXEL + CLEAN NUMBERS</button><button>ALL PIXEL</button><button>SERIF</button><button>OPTIMA-STYLE</button><button>GAME'S OWN</button></div>
+      <h3>Side bars</h3><div class="row"><button id="amb">AMBIENT FILL</button></div>
+      <h3>Buttons</h3><div class="row"><button id="map-label">MATCH LABELS</button><button id="map-pos">MATCH SNES POSITIONS</button></div>
+      <h3>Game file</h3><div class="row"><button id="change">CHANGE ROM</button><button data-g="debug">DEBUG</button></div><pre id="about"></pre>
+      <img class="logo" src="zureviews.png" alt="Zu Reviews">
+      <div class="gary" id="gary"></div>
+    </div>
+    <div id="g-ra" hidden><div class="row"><button data-g="main">&lsaquo; BACK</button><b>ACHIEVEMENTS</b></div><div id="ra"></div></div>
+    <div id="g-cheats" hidden><div class="row"><button data-g="main">&lsaquo; BACK</button><b>CHEATS</b></div>
+      <div class="dim">Public Action Replay codes. They can corrupt a game: make a save state first. Turning one off does not undo what it already changed.</div>
+      <div class="dim">Any cheat or action switches achievements off until the app is closed and opened again with all cheats off.</div>
+      <h3>Actions</h3><div class="row"><button id="heal">HEAL PARTY</button><button id="maxstats">MAX STATS</button><button id="giver">GIVE ITEMS</button></div>
+      <div class="dim" id="actnote"></div><div id="items" hidden></div>
+      <h3>Codes</h3>
+      <div id="cheats"></div></div>
+    <div id="g-debug" hidden><div class="row"><button data-g="main">&lsaquo; BACK</button><b>DEBUG</b></div>
+      <pre id="diag"></pre><pre id="vals"></pre>
+      <h3>Memory (hex offset)</h3>
+      <div class="row"><input id="addr" value="5A0"><button id="snap">SNAPSHOT 128K</button><button id="diff">SHOW CHANGES</button><button id="dump">SAVE DUMP TO DOWNLOADS</button></div>
+      <pre id="memview"></pre><pre id="diffview"></pre>
+    </div>
+  </section>
+</main>
+<div id="states"></div>
+<div id="toast"></div>
+<div id="cover"><img class="logo" src="zureviews.png" alt="Zu Reviews"><h1>Lufia II Dual</h1><div id="msg"></div><button id="go">CONTINUE</button><button id="pick">CHOOSE ROM</button><div id="ver" style="color:#a79fd0;font-size:12px"></div><div class="gary" id="gary2"></div></div>
+<script src="lufia2.js"></script>
+<script src="guide.js"></script>
+<script src="app.js"></script>
+</body></html>
