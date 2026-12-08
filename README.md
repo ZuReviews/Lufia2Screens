@@ -1,4 +1,4 @@
-# Lufia II Dual
+# Lufia II Dual (aka Zufia 2)
 
 A dual-screen companion for **Lufia II: Rise of the Sinistrals** (SNES, USA, CRC32 `20F2AC29`), aimed at the AYN Thor.
 The game runs in a built-in emulator on the top screen; the lower screen shows a live companion page.
